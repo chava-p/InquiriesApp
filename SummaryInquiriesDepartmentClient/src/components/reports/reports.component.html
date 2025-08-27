@@ -1,0 +1,13 @@
+<div class="text-center w-100 red"><h2>דוחות פניות לפי מחלקות</h2></div>    
+<div class="reports-container">
+  <mat-card *ngFor="let report of reports" class="report-card">
+    <mat-card-header>
+      <mat-card-title>{{ report.departmentName }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div>סה"כ פניות החודש: <b>{{ report.currentMonthRequests }}</b></div>
+      <div>בחודש הקודם: <b>{{ report.previousMonthRequests }}</b></div>
+      <div>באותו חודש בשנה שעברה: <b>{{ report.lastYearSameMonthRequests }}</b></div>
+    </mat-card-content>
+  </mat-card>
+</div>

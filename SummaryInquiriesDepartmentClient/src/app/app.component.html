@@ -1,0 +1,22 @@
+<nav class="steps-bar">
+  <div
+    class="step"
+    [class.active]="masterService.currentStep === 1"
+    (click)="goTo('inquiry')"
+  >
+    <div class="circle">1</div>
+    <div class="label">פניה</div>
+  </div>
+  <div class="line"></div>
+  <div
+    class="step"
+    [class.active]="masterService.currentStep === 2"
+    (click)="goTo('reports')"
+  >
+    <div class="circle">2</div>
+    <div class="label">דוחות</div>
+  </div>
+</nav>
+<div class="main-container">
+  <router-outlet></router-outlet>
+</div>

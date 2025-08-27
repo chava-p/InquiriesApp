@@ -1,0 +1,64 @@
+<form #form="ngForm" (ngSubmit)="onSubmit(form)">
+  <h3 class="red">טופס קשר</h3>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>שם</mat-label>
+    <input
+      matInput
+      [(ngModel)]="inquiry.name"
+      name="name"
+      placeholder="הכנס שם"
+      required
+    />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>טלפון</mat-label>
+    <input
+      matInput
+      [(ngModel)]="inquiry.phone"
+      name="phone"
+      type="tel"
+      placeholder="הכנס טלפון"
+      required
+    />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>אימייל</mat-label>
+    <input
+      matInput
+      [(ngModel)]="inquiry.email"
+      name="email"
+      type="email"
+      placeholder="הכנס אימייל"
+      required
+    />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>מחלקה</mat-label>
+    <mat-select [(ngModel)]="inquiry.departmentId" name="department" required>
+      <mat-option
+        *ngFor="let dept of departmentsService.departments"
+        [value]="dept.id"
+      >
+        {{ dept.name }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>תיאור הפנייה</mat-label>
+    <textarea
+      matInput
+      [(ngModel)]="inquiry.description"
+      name="description"
+      rows="4"
+      placeholder="פרט את הפנייה שלך"
+      required
+    ></textarea>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit">שלח פנייה</button>
+</form>
